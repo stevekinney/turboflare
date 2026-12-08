@@ -114,6 +114,11 @@ npx turbo run build --cache=local:,remote:rw
 
 Look for a cache hit on the second run. To verify that files were restored, remove a disposable declared build output between runs and check that the second run recreates it. If Turbo reports that remote caching is disabled, check that the process has all three environment variables. To check access control, run `curl -i "$TURBO_API/v8/artifacts/status"` without a token and look for `401 Unauthorized`. A `503` means the Worker still needs a valid token. If Turbo reports `401` with a token configured, check that the local or GitHub secret matches the Worker secret.
 
+Two GitHub-hosted runs verified this against a live Turboflare deployment with `--cache=local:,remote:rw` on both runs.
+
+- The first run missed and uploaded the artifact. [Cache miss log](https://github.com/stevekinney/turboflare/actions/runs/48054521317/job/147436455136)
+- The second run hit the same artifact and restored the build output on a fresh runner with the local cache disabled. [Cache hit log](https://github.com/stevekinney/turboflare/actions/runs/48054786352/job/147437385116)
+
 Turboflare preserves artifact signatures. To verify them on download, enable [Turborepo's artifact signing](https://turborepo.dev/docs/core-concepts/remote-caching#artifact-integrity-and-authenticity-verification) and give your clients a shared `TURBO_REMOTE_CACHE_SIGNATURE_KEY` through their secret stores.
 
 ## Setup prompt for a coding assistant
